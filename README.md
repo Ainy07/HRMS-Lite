@@ -2,6 +2,13 @@
 
 A full-stack, role-based **Human Resource Management System (HRMS)** built with **React 19 + Vite + Tailwind CSS** on the frontend and a **FastAPI Modular Monolith + MongoDB (PyMongo Async)** on the backend.
 
+## Live Links
+
+- **Live Frontend (Vercel):** https://hrms-lite-6lxp.vercel.app
+- **Live Backend API (Railway):** https://hrms-lite-production-fa7e.up.railway.app
+- **Live API Docs (Swagger):** https://hrms-lite-production-fa7e.up.railway.app/docs
+- **GitHub Repository:** https://github.com/Ainy07/HRMS-Lite
+
 ---
 
 ## Architecture Overview
