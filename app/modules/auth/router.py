@@ -19,13 +19,16 @@ REFRESH_COOKIE_NAME = "hrms_refresh_token"
 
 
 def _set_refresh_cookie(response: Response, token: str) -> None:
+    import os
+
     settings = get_settings()
+    is_https = settings.COOKIE_SECURE or bool(os.getenv("RAILWAY_ENVIRONMENT"))
     response.set_cookie(
         key=REFRESH_COOKIE_NAME,
         value=token,
         httponly=True,
-        secure=settings.COOKIE_SECURE,
-        samesite="lax",
+        secure=is_https,
+        samesite="none" if is_https else "lax",
         max_age=settings.REFRESH_TOKEN_EXPIRE_DAYS * 86400,
         path="/api/v1/auth",
     )

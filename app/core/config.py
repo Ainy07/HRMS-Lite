@@ -21,7 +21,7 @@ class Settings:
         origin.strip()
         for origin in os.getenv(
             "CORS_ORIGINS",
-            "http://localhost:5173,http://127.0.0.1:5173,https://hrms-lite-production-fa7e.up.railway.app",
+            "http://localhost:5173,http://127.0.0.1:5173,https://hrms-lite-6lxp.vercel.app,https://hrms-lite.vercel.app,https://hrms-lite-production-fa7e.up.railway.app",
         ).split(",")
         if origin.strip()
     ]
