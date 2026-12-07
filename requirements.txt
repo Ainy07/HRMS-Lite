@@ -3,6 +3,7 @@ uvicorn
 pydantic[email]
 python-dotenv
 pymongo
+certifi
 pyjwt
 argon2-cffi
 pytest

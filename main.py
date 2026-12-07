@@ -61,7 +61,13 @@ def create_app() -> FastAPI:
 
     @application.get("/health")
     async def health():
-        return {"success": True, "status": "ok"}
+        db_status = "ok"
+        try:
+            db = get_db()
+            await db.command("ping")
+        except Exception as exc:
+            db_status = f"error:{type(exc).__name__}"
+        return {"success": True, "status": "ok", "db": db_status}
 
     application.include_router(auth_router, prefix=settings.API_V1_PREFIX)
     application.include_router(users_router, prefix=settings.API_V1_PREFIX)

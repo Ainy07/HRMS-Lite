@@ -2,11 +2,26 @@ import logging
 from fastapi import FastAPI, HTTPException, Request, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from pymongo.errors import PyMongoError
 
 logger = logging.getLogger("hrms_lite")
 
 
 def register_exception_handlers(app: FastAPI) -> None:
+    @app.exception_handler(PyMongoError)
+    async def pymongo_exception_handler(request: Request, exc: PyMongoError):
+        request_id = getattr(request.state, "request_id", None)
+        logger.exception("Database error [%s]: %s", request_id, exc)
+        return JSONResponse(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            content={
+                "success": False,
+                "message": "Database connection unavailable",
+                "detail": type(exc).__name__,
+                "request_id": request_id,
+            },
+        )
+
     @app.exception_handler(HTTPException)
     async def http_exception_handler(request: Request, exc: HTTPException):
         request_id = getattr(request.state, "request_id", None)

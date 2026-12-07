@@ -1,3 +1,4 @@
+import certifi
 from pymongo import AsyncMongoClient, ASCENDING
 from app.core.config import get_settings
 
@@ -8,7 +9,10 @@ def get_mongo_client() -> AsyncMongoClient:
     global _client
     if _client is None:
         settings = get_settings()
-        _client = AsyncMongoClient(settings.MONGO_URL, serverSelectionTimeoutMS=5000)
+        kwargs: dict = {"serverSelectionTimeoutMS": 5000}
+        if settings.MONGO_URL.startswith("mongodb+srv://"):
+            kwargs["tlsCAFile"] = certifi.where()
+        _client = AsyncMongoClient(settings.MONGO_URL, **kwargs)
     return _client
 
 

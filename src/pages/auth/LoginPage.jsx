@@ -49,7 +49,12 @@ export default function LoginPage() {
       }
       navigate("/dashboard", { replace: true });
     } catch (err) {
-      setError(err.response?.data?.detail || "Authentication failed.");
+      const detail = err.response?.data?.detail;
+      const msg =
+        typeof detail === "string"
+          ? detail
+          : err.response?.data?.message || "Authentication failed.";
+      setError(msg);
     } finally {
       setSubmitting(false);
     }
