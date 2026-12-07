@@ -1,4 +1,7 @@
+import os
 import re
+
+os.environ["TESTING"] = "1"
 from copy import deepcopy
 from bson import ObjectId
 import pytest

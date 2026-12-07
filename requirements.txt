@@ -7,4 +7,5 @@ certifi
 pyjwt
 argon2-cffi
 pytest
+pytest-xdist
 httpx

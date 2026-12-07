@@ -26,17 +26,20 @@ from app.modules.settings.router import router as settings_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    db = get_db()
-    for step_name, fn in [
-        ("ensure_indexes", ensure_indexes),
-        ("seed_demo_users", seed_demo_users),
-        ("seed_default_shifts", seed_default_shifts),
-        ("seed_default_holidays", seed_default_holidays),
-    ]:
-        try:
-            await fn(db)
-        except Exception as exc:
-            print(f"[startup] {step_name} skipped/warn: {exc}")
+    import os
+
+    if os.getenv("TESTING") != "1":
+        db = get_db()
+        for step_name, fn in [
+            ("ensure_indexes", ensure_indexes),
+            ("seed_demo_users", seed_demo_users),
+            ("seed_default_shifts", seed_default_shifts),
+            ("seed_default_holidays", seed_default_holidays),
+        ]:
+            try:
+                await fn(db)
+            except Exception as exc:
+                print(f"[startup] {step_name} skipped/warn: {exc}")
     yield
     await close_mongo_client()
 
