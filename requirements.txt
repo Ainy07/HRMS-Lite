@@ -1,5 +1,9 @@
 fastapi
 uvicorn
-pydantic
+pydantic[email]
 python-dotenv
 pymongo
+pyjwt
+argon2-cffi
+pytest
+httpx

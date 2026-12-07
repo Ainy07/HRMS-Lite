@@ -29,7 +29,7 @@ export default function Dashboard({ employees }) {
 
   useEffect(() => {
     if (employees.length === 0) return;
-    setLoadingCharts(true);
+    let active = true;
     Promise.all(
       employees.map((emp) =>
         api
@@ -38,11 +38,15 @@ export default function Dashboard({ employees }) {
           .catch(() => ({ id: emp.id, name: emp.full_name, records: [] }))
       )
     ).then((results) => {
+      if (!active) return;
       const map = {};
       results.forEach(({ id, name, records }) => { map[id] = { name, records }; });
       setAllAttendanceMap(map);
       setLoadingCharts(false);
     });
+    return () => {
+      active = false;
+    };
   }, [employees]);
 
   const allRecords = Object.values(allAttendanceMap).flatMap((e) => e.records);
